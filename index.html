@@ -1080,6 +1080,104 @@ img { max-width: 100%; height: auto; }
         .materia-swatch-chip { width: 34px; height: 24px; border-radius: 4px; border: 2px solid #fff; flex-shrink: 0; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5); }
         .materia-swatch.is-active { outline: 2px solid var(--mt-accent); outline-offset: 1px; }
         html.materia-mode.minimal-mode:not(#m) .materia-swatch { background: rgba(0, 0, 0, 0.3) !important; border: 1px solid var(--mt-border) !important; color: #f4f7ff !important; }
+
+        /* ===== Bunker design: terminal menu windows (original CSS, no game assets). Light follows the sun/moon button. ===== */
+        html.bunker-mode.minimal-mode:not(#m) { --bk-bg: #cfc7b0; --bk-panel: #d8d1bb; --bk-ink: #3a372f; --bk-soft: rgba(58, 55, 47, 0.10); --bk-grid: rgba(58, 55, 47, 0.07); background: var(--bk-bg) !important; }
+        html.bunker-mode.minimal-mode:not(#m).dark { --bk-bg: #1f1e1a; --bk-panel: #2b2a24; --bk-ink: #d8d1bb; --bk-soft: rgba(216, 209, 187, 0.10); --bk-grid: rgba(216, 209, 187, 0.045); }
+        html.bunker-mode.minimal-mode:not(#m) body {
+            background-color: var(--bk-bg) !important;
+            background-image: linear-gradient(var(--bk-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bk-grid) 1px, transparent 1px) !important;
+            background-size: 4px 4px !important;
+            color: var(--bk-ink) !important;
+        }
+        html.bunker-mode.minimal-mode:not(#m), html.bunker-mode.minimal-mode:not(#m) body, html.bunker-mode.minimal-mode:not(#m) button, html.bunker-mode.minimal-mode:not(#m) input, html.bunker-mode.minimal-mode:not(#m) select, html.bunker-mode.minimal-mode:not(#m) textarea {
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace !important;
+        }
+
+        /* Windows */
+        html.bunker-mode.minimal-mode:not(#m) header, html.bunker-mode.minimal-mode:not(#m) .board-column, html.bunker-mode.minimal-mode:not(#m) .glass-modal, html.bunker-mode.minimal-mode:not(#m) #searchResults, html.bunker-mode.minimal-mode:not(#m) div[id^="comment-menu-"] {
+            background: var(--bk-panel) !important;
+            border: 2px solid var(--bk-ink) !important;
+            border-radius: 0 !important;
+            box-shadow: 4px 4px 0 var(--bk-soft) !important;
+            color: var(--bk-ink) !important;
+        }
+        html.bunker-mode.minimal-mode:not(#m) header { margin: 0 !important; border-width: 0 0 2px 0 !important; box-shadow: 0 3px 0 var(--bk-panel), 0 4px 0 var(--bk-ink) !important; }
+        html.bunker-mode.minimal-mode:not(#m) .board-column { position: relative; }
+        /* Corner ticks */
+        html.bunker-mode.minimal-mode:not(#m) .board-column::after {
+            content: ""; position: absolute; inset: 3px; pointer-events: none; z-index: 5;
+            background:
+                linear-gradient(var(--bk-ink), var(--bk-ink)) 0 100% / 10px 2px no-repeat,
+                linear-gradient(var(--bk-ink), var(--bk-ink)) 0 100% / 2px 10px no-repeat,
+                linear-gradient(var(--bk-ink), var(--bk-ink)) 100% 100% / 10px 2px no-repeat,
+                linear-gradient(var(--bk-ink), var(--bk-ink)) 100% 100% / 2px 10px no-repeat;
+        }
+
+        /* Column title bar: inverted, with the column colour as a marker */
+        html.bunker-mode.minimal-mode:not(#m) .board-column .column-header, html.bunker-mode.minimal-mode:not(#m) .board-column .column-strip {
+            background: var(--bk-ink) !important;
+            border-radius: 0 !important;
+            border-bottom: 2px solid var(--bk-ink) !important;
+        }
+        html.bunker-mode.minimal-mode:not(#m) .board-column .column-header { box-shadow: inset 8px 0 0 var(--col-hex, #64748b); }
+        html.bunker-mode.minimal-mode:not(#m) .board-column .column-strip { box-shadow: inset 0 8px 0 var(--col-hex, #64748b); }
+        html.bunker-mode.minimal-mode:not(#m) .board-column .column-header *, html.bunker-mode.minimal-mode:not(#m) .board-column .column-strip * { color: var(--bk-panel) !important; }
+        html.bunker-mode.minimal-mode:not(#m) .board-column .column-header button, html.bunker-mode.minimal-mode:not(#m) .board-column .column-strip button { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+        html.bunker-mode.minimal-mode:not(#m) .board-column h3 { text-transform: uppercase; letter-spacing: 0.14em; }
+
+        /* Text */
+        html.bunker-mode.minimal-mode:not(#m) [class*="text-slate-"], html.bunker-mode.minimal-mode:not(#m) [class*="text-brand-"], html.bunker-mode.minimal-mode:not(#m) .card-date-text,
+        html.bunker-mode.minimal-mode:not(#m) header h1, html.bunker-mode.minimal-mode:not(#m) .glass-modal h2, html.bunker-mode.minimal-mode:not(#m) .glass-modal h3, html.bunker-mode.minimal-mode:not(#m) .glass-modal label, html.bunker-mode.minimal-mode:not(#m) .task-card h4 { color: var(--bk-ink) !important; }
+        html.bunker-mode.minimal-mode:not(#m) header h1, html.bunker-mode.minimal-mode:not(#m) .glass-modal h2, html.bunker-mode.minimal-mode:not(#m) .glass-modal h3 { text-transform: uppercase; letter-spacing: 0.14em; }
+        html.bunker-mode.minimal-mode:not(#m) .glass-modal h3::before { content: "[ "; }
+        html.bunker-mode.minimal-mode:not(#m) .glass-modal h3::after { content: " ]"; }
+        html.bunker-mode.minimal-mode:not(#m) input::placeholder, html.bunker-mode.minimal-mode:not(#m) textarea::placeholder { color: var(--bk-ink) !important; opacity: 0.55; }
+
+        /* Cards */
+        html.bunker-mode.minimal-mode:not(#m) .task-card {
+            background: var(--bk-panel) !important;
+            border: 1px solid var(--bk-ink) !important;
+            border-left-width: 6px !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+        @media (hover: hover) {
+            html.bunker-mode.minimal-mode:not(#m) .task-card:hover { background: var(--bk-ink) !important; transform: none; }
+            html.bunker-mode.minimal-mode:not(#m) .task-card:hover, html.bunker-mode.minimal-mode:not(#m) .task-card:hover * { color: var(--bk-panel) !important; }
+            html.bunker-mode.minimal-mode:not(#m) .task-card:hover * { background-color: transparent; border-color: var(--bk-panel); }
+            html.bunker-mode.minimal-mode:not(#m) .task-card:hover .ph::before { background-color: currentColor; }
+        }
+
+        /* Buttons */
+        html.bunker-mode.minimal-mode:not(#m) button:not(.wp-swatch):not(.menu-item-btn):not(.ios-switch):not(.materia-swatch) {
+            background: transparent !important;
+            border: 1px solid var(--bk-ink) !important;
+            border-radius: 0 !important;
+            color: var(--bk-ink) !important;
+            box-shadow: none !important;
+        }
+        html.bunker-mode.minimal-mode:not(#m) button:not(.wp-swatch):not(.menu-item-btn):not(.ios-switch):not(.materia-swatch):hover,
+        html.bunker-mode.minimal-mode:not(#m) button.btn-primary:not(.wp-swatch):not(.menu-item-btn):not(.ios-switch):not(.materia-swatch) {
+            background: var(--bk-ink) !important;
+            color: var(--bk-panel) !important;
+        }
+        html.bunker-mode.minimal-mode:not(#m) button:not(.wp-swatch):not(.menu-item-btn):not(.ios-switch):not(.materia-swatch):hover *,
+        html.bunker-mode.minimal-mode:not(#m) button.btn-primary:not(.wp-swatch):not(.menu-item-btn):not(.ios-switch):not(.materia-swatch) * { color: var(--bk-panel) !important; }
+
+        /* Fields, sub-panels, chips, comments */
+        html.bunker-mode.minimal-mode:not(#m) header input, html.bunker-mode.minimal-mode:not(#m) .glass-modal input:not([type="range"]):not([type="color"]):not([type="checkbox"]), html.bunker-mode.minimal-mode:not(#m) .glass-modal select, html.bunker-mode.minimal-mode:not(#m) .glass-modal textarea,
+        html.bunker-mode.minimal-mode:not(#m) .glass-modal .modal-subpanel, html.bunker-mode.minimal-mode:not(#m) .comment-card, html.bunker-mode.minimal-mode:not(#m) .glass-chip {
+            background: var(--bk-soft) !important;
+            border: 1px solid var(--bk-ink) !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            color: var(--bk-ink) !important;
+        }
+        html.bunker-mode.minimal-mode:not(#m) select option { background: var(--bk-panel); color: var(--bk-ink); }
+        html.bunker-mode.minimal-mode:not(#m) .app-logo-badge { background: var(--bk-ink) !important; color: var(--bk-panel) !important; border-radius: 0 !important; box-shadow: none !important; }
+        html.bunker-mode.minimal-mode:not(#m) .app-logo-badge * { color: var(--bk-panel) !important; }
+        html.bunker-mode.minimal-mode:not(#m) .custom-scroll { scrollbar-color: var(--bk-ink) transparent; }
     </style>
 
     <!-- Icons -->
@@ -1492,8 +1590,8 @@ img { max-width: 100%; height: auto; }
         if (savedGlassTint === 'dark' || (!savedGlassTint && initialDark)) {
             document.documentElement.classList.add('glass-dark');
         }
-        if (savedDesign === 'materia') {
-            document.documentElement.classList.add('minimal-mode', 'materia-mode');
+        if (savedDesign === 'materia' || savedDesign === 'bunker') {
+            document.documentElement.classList.add('minimal-mode', savedDesign + '-mode');
         } else if (savedDesign === 'minimal' || (savedDesign !== 'glass' && savedMinimalMode)) {
             document.documentElement.classList.add('minimal-mode');
         }
@@ -1776,9 +1874,9 @@ img { max-width: 100%; height: auto; }
                     <div class="modal-subpanel p-4 rounded-xl border border-slate-400/20 dark:border-slate-700/50 space-y-3">
                         <div>
                             <h3 class="text-sm font-semibold">Design Style</h3>
-                            <p class="text-xs opacity-70 mt-0.5">Liquid Glass uses translucent surfaces and wallpaper, Minimal is flat and opaque, Materia is a retro RPG menu-window look with selectable window colors.</p>
+                            <p class="text-xs opacity-70 mt-0.5">Liquid Glass uses translucent surfaces and wallpaper, Minimal is flat and opaque, Materia is a retro RPG menu-window look with selectable window colors, Bunker is a terminal-window look in cream or dark.</p>
                         </div>
-                        <div class="grid gap-2" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+                        <div class="grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));">
                             <button type="button" id="designBtn-glass" class="btn-compact materia-design-btn" aria-pressed="true" onclick="ui.setDesign('glass')">
                                 <i class="ph ph-drop"></i><span>Liquid Glass</span>
                             </button>
@@ -1787,6 +1885,9 @@ img { max-width: 100%; height: auto; }
                             </button>
                             <button type="button" id="designBtn-materia" class="btn-compact materia-design-btn" aria-pressed="false" onclick="ui.setDesign('materia')">
                                 <i class="ph ph-materia-orb"></i><span>Materia</span>
+                            </button>
+                            <button type="button" id="designBtn-bunker" class="btn-compact materia-design-btn" aria-pressed="false" onclick="ui.setDesign('bunker')">
+                                <i class="ph ph-hard-drives"></i><span>Bunker</span>
                             </button>
                         </div>
                     </div>
@@ -2177,7 +2278,7 @@ img { max-width: 100%; height: auto; }
                     storeItem('theme', state.settings.darkMode ? 'dark' : 'light');
                 }
 
-                const DESIGNS = ['glass', 'minimal', 'materia'];
+                const DESIGNS = ['glass', 'minimal', 'materia', 'bunker'];
                 const storedDesign = readItem('saverio_design_style');
                 const storedMinimalMode = readItem('saverio_minimal_mode');
                 let resolvedDesign = 'glass';
@@ -2427,7 +2528,7 @@ img { max-width: 100%; height: auto; }
 
                         if (!MATERIA_THEMES.some(t => t.id === state.settings.materiaTheme)) state.settings.materiaTheme = 'shinra';
                         ui.applyMateriaTheme();
-                        ui.applyDesign(['glass', 'minimal', 'materia'].includes(state.settings.designStyle)
+                        ui.applyDesign(['glass', 'minimal', 'materia', 'bunker'].includes(state.settings.designStyle)
                             ? state.settings.designStyle
                             : (state.settings.minimalMode ? 'minimal' : 'glass'));
 
@@ -2873,14 +2974,16 @@ img { max-width: 100%; height: auto; }
             currentDesign: () => {
                 const cl = document.documentElement.classList;
                 if (cl.contains('materia-mode')) return 'materia';
+                if (cl.contains('bunker-mode')) return 'bunker';
                 return cl.contains('minimal-mode') ? 'minimal' : 'glass';
             },
 
             applyDesign: (design) => {
-                const next = ['glass', 'minimal', 'materia'].includes(design) ? design : 'glass';
+                const next = ['glass', 'minimal', 'materia', 'bunker'].includes(design) ? design : 'glass';
                 const cl = document.documentElement.classList;
                 cl.toggle('minimal-mode', next !== 'glass');
                 cl.toggle('materia-mode', next === 'materia');
+                cl.toggle('bunker-mode', next === 'bunker');
                 state.settings = state.settings || {};
                 state.settings.designStyle = next;
                 state.settings.minimalMode = next === 'minimal';
@@ -2955,7 +3058,7 @@ img { max-width: 100%; height: auto; }
                 const lightToneBtn = document.getElementById('glassToneLightBtn');
                 const darkToneBtn = document.getElementById('glassToneDarkBtn');
 
-                ['glass', 'minimal', 'materia'].forEach(name => {
+                ['glass', 'minimal', 'materia', 'bunker'].forEach(name => {
                     const btn = document.getElementById('designBtn-' + name);
                     if (!btn) return;
                     btn.classList.toggle('btn-primary', design === name);
@@ -2968,11 +3071,11 @@ img { max-width: 100%; height: auto; }
 
                 if (wallpaperNote) wallpaperNote.classList.toggle('hidden', !isMinimal);
                 if (wallpaperWrapper) {
-                    wallpaperWrapper.classList.toggle('hidden', isMateria);
+                    wallpaperWrapper.classList.toggle('hidden', isMateria || design === 'bunker');
                     wallpaperWrapper.classList.toggle('opacity-50', isMinimal);
                 }
                 if (styleWrapper) {
-                    styleWrapper.classList.toggle('hidden', isMateria);
+                    styleWrapper.classList.toggle('hidden', isMateria || design === 'bunker');
                     styleWrapper.classList.toggle('opacity-50', isMinimal);
                 }
                 if (materiaWrapper) materiaWrapper.classList.toggle('hidden', !isMateria);
