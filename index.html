@@ -1178,6 +1178,52 @@ img { max-width: 100%; height: auto; }
         html.bunker-mode.minimal-mode:not(#m) .app-logo-badge { background: var(--bk-ink) !important; color: var(--bk-panel) !important; border-radius: 0 !important; box-shadow: none !important; }
         html.bunker-mode.minimal-mode:not(#m) .app-logo-badge * { color: var(--bk-panel) !important; }
         html.bunker-mode.minimal-mode:not(#m) .custom-scroll { scrollbar-color: var(--bk-ink) transparent; }
+
+        /* Save / sync button: one shape in every design */
+        .btn-unified-save .sync-icon { width: 18px; height: 18px; flex-shrink: 0; }
+        .btn-unified-save .sync-icon [class^="m-"] { display: none; }
+        .btn-unified-save[data-state="local"] .m-local, .btn-unified-save[data-state="pending"] .m-pending,
+        .btn-unified-save[data-state="busy"] .m-busy, .btn-unified-save[data-state="saved"] .m-saved,
+        .btn-unified-save[data-state="conflict"] .m-conflict, .btn-unified-save[data-state="error"] .m-error,
+        .btn-unified-save[data-state="offline"] .m-offline { display: inline; }
+        .btn-unified-save .sync-label { font-size: 0.7rem; font-weight: 600; min-width: 4.4em; text-align: left; }
+        @media (max-width: 640px) { .btn-unified-save .sync-label { display: none; } }
+        .btn-unified-save[data-state="busy"] .sync-icon { animation: sync-pulse 1s ease-in-out infinite alternate; }
+        @keyframes sync-pulse { to { opacity: 0.35; } }
+
+        /* Sliders follow the design */
+        input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; height: 18px; --track: rgba(120, 130, 150, 0.35); --thumb: #007aff; --edge: rgba(255, 255, 255, 0.8); }
+        input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--track); }
+        input[type="range"]::-moz-range-track { height: 6px; border-radius: 99px; background: var(--track); }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: var(--thumb); border: 2px solid var(--edge); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+        input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--thumb); border: 2px solid var(--edge); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3); }
+        html.minimal-mode input[type="range"]::-webkit-slider-thumb { box-shadow: none; }
+        html.minimal-mode input[type="range"]::-moz-range-thumb { box-shadow: none; }
+        html.materia-mode.minimal-mode:not(#m) input[type="range"] { --track: rgba(0, 0, 0, 0.55); --thumb: #ffd23f; --edge: #fff; }
+        html.materia-mode.minimal-mode:not(#m) input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.85); }
+        html.materia-mode.minimal-mode:not(#m) input[type="range"]::-moz-range-track { height: 6px; border-radius: 2px; border: 1px solid rgba(255, 255, 255, 0.85); }
+        html.materia-mode.minimal-mode:not(#m) input[type="range"]::-webkit-slider-thumb { width: 12px; height: 18px; border-radius: 2px; }
+        html.materia-mode.minimal-mode:not(#m) input[type="range"]::-moz-range-thumb { width: 8px; height: 14px; border-radius: 2px; }
+        html.bunker-mode.minimal-mode:not(#m) input[type="range"] { --track: var(--bk-soft); --thumb: var(--bk-ink); --edge: var(--bk-ink); }
+        html.bunker-mode.minimal-mode:not(#m) input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 0; border: 1px solid var(--bk-ink); }
+        html.bunker-mode.minimal-mode:not(#m) input[type="range"]::-moz-range-track { height: 6px; border-radius: 0; border: 1px solid var(--bk-ink); }
+        html.bunker-mode.minimal-mode:not(#m) input[type="range"]::-webkit-slider-thumb { width: 10px; height: 18px; border-radius: 0; box-shadow: none; }
+        html.bunker-mode.minimal-mode:not(#m) input[type="range"]::-moz-range-thumb { width: 6px; height: 14px; border-radius: 0; box-shadow: none; }
+
+        /* Attached files */
+        [data-att] { cursor: pointer; }
+        .file-preview { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.55); }
+        .file-preview.hidden { display: none; }
+        .file-preview-bar { padding: 10px 14px; }
+        html:not(.minimal-mode) .file-preview-window.glass-modal { background: rgba(244, 246, 250, 0.97) !important; }
+        html.glass-dark:not(.minimal-mode) .file-preview-window.glass-modal { background: rgba(24, 28, 38, 0.97) !important; }
+        .file-preview-window { width: min(900px, 100%); height: min(85vh, 100%); display: flex; flex-direction: column; overflow: hidden; }
+        .file-preview-body { flex: 1; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 12px; }
+        .file-preview-body img, .file-preview-body video { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .file-preview-body iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+        .file-preview-body pre { align-self: stretch; width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+        .file-link { display: inline-flex; align-items: center; text-decoration: none; }
+        .file-link[hidden] { display: none; }
     </style>
 
     <!-- Icons -->
@@ -1634,18 +1680,15 @@ img { max-width: 100%; height: auto; }
 
         <!-- Save, theme, settings, add task -->
         <div class="flex items-center space-x-2 shrink-0">
-            <button type="button" id="unifiedSaveBtn" onclick="githubSync.saveButton()" class="btn-unified-save" title="Save (syncs with GitHub when connected)">
-                <i class="ph ph-floppy-disk text-base save-nudge"></i>
-                <span class="flex flex-col justify-center gap-0.5 pl-2 border-l border-slate-400/35 dark:border-slate-500/45 leading-none text-left">
-                    <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-85">
-                        <i class="ph ph-hard-drives text-[10px]"></i>
-                        <span id="cacheSaveAgeText">0h</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-85">
-                        <i class="ph ph-download-simple text-[10px]"></i>
-                        <span id="fileSaveAgeText">--</span>
-                    </span>
-                </span>
+            <button type="button" id="unifiedSaveBtn" onclick="githubSync.saveButton()" class="btn-unified-save" title="Save" data-state="local">
+                <svg class="sync-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 18.5h10a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6 9.1 4.75 4.75 0 0 0 7 18.5Z"/>
+                    <path class="m-local m-pending m-busy" d="M12 16v-5m-2.2 2.2L12 11l2.2 2.2"/>
+                    <path class="m-saved" d="m9.3 13.4 2 2 3.6-3.8"/>
+                    <path class="m-conflict m-error" d="M12 10.5v3.2m0 2.3v.1"/>
+                    <path class="m-offline" d="M4 4l16 16"/>
+                </svg>
+                <span id="syncStateText" class="sync-label">Save</span>
             </button>
 
             <div class="w-px h-5 bg-slate-400/35 dark:bg-slate-600/45 mx-0.5"></div>
@@ -1739,12 +1782,12 @@ img { max-width: 100%; height: auto; }
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium mb-1.5">Linked Files</label>
+                            <label class="block text-sm font-medium mb-1.5">Files</label>
                             <div class="flex items-center space-x-3">
                                 <input type="file" id="taskFile" class="hidden" onchange="ui.handleFileLink(event)">
                                 <button type="button" onclick="document.getElementById('taskFile').click()" class="btn-compact">
                                     <i class="ph ph-paperclip pulse-hover"></i>
-                                    <span>Link File</span>
+                                    <span>Attach File</span>
                                 </button>
                             </div>
                             <ul id="taskAttachmentsList" class="mt-3 space-y-2">
@@ -1784,7 +1827,7 @@ img { max-width: 100%; height: auto; }
                         <input type="file" id="commentFile" class="hidden" onchange="ui.handleCommentFileLink(event)">
                         <button type="button" onclick="document.getElementById('commentFile').click()" class="btn-compact">
                             <i class="ph ph-paperclip pulse-hover"></i>
-                            <span>Link File</span>
+                            <span>Attach File</span>
                         </button>
                         <button type="button" onclick="app.postComment()" class="btn-primary btn-compact">Post</button>
                     </div>
@@ -2059,6 +2102,18 @@ img { max-width: 100%; height: auto; }
     <div id="messageBox" class="fixed bottom-4 right-4 bg-slate-800 dark:bg-slate-100 text-white dark:text-slate-900 px-5 py-3 rounded-xl shadow-lg translate-y-20 opacity-0 z-50 flex items-center space-x-2">
         <i class="ph ph-info text-brand-400 dark:text-brand-600"></i>
         <span id="messageBoxText" class="font-medium text-sm"></span>
+    </div>
+
+    <div id="filePreview" class="hidden file-preview" onclick="if (event.target === this) filePreview.close()">
+        <div class="glass-modal file-preview-window rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="filePreviewName">
+            <div class="file-preview-bar flex items-center gap-2 border-b border-slate-400/20">
+                <span id="filePreviewName" class="truncate flex-1 min-w-0 text-sm font-semibold"></span>
+                <a id="filePreviewTab" class="btn-compact file-link" target="_blank" rel="noopener">Open in new tab</a>
+                <a id="filePreviewSave" class="btn-compact file-link">Download</a>
+                <button type="button" onclick="filePreview.close()" class="btn-compact">Close</button>
+            </div>
+            <div id="filePreviewBody" class="file-preview-body custom-scroll"></div>
+        </div>
     </div>
 
     <input type="file" id="fileLoadFallback" class="hidden" accept=".json" onchange="fileSystem.loadFallback(event)">
@@ -2636,7 +2691,7 @@ img { max-width: 100%; height: auto; }
                     if (task.attachments) {
                         task.attachments.forEach(att => {
                             if (att.name.toLowerCase().includes(query)) {
-                                results.push({ task, type: 'Linked File', preview: att.name, targetId: `task-attachment-${att.id}` });
+                                results.push({ task, type: 'File', preview: att.name, targetId: `task-attachment-${att.id}` });
                             }
                         });
                     }
@@ -3213,7 +3268,7 @@ img { max-width: 100%; height: auto; }
                     const fileDesc = fileSaveTime
                         ? `Downloaded: ${formatRelativeVerbose(fileSaveTime)} (${new Date(fileSaveTime).toLocaleString()})`
                         : "Downloaded: Never";
-                    unifiedSaveBtn.title = `Click to download backup file\n${cacheDesc}\n${fileDesc}`;
+                    if (unifiedSaveBtn.dataset.state === 'local') unifiedSaveBtn.title = `Save a backup file\n${cacheDesc}\n${fileDesc}`;
                 }
 
                 const cacheRel = document.getElementById('cacheRelativeDisplay');
@@ -3762,18 +3817,33 @@ img { max-width: 100%; height: auto; }
                 if (preselectParentId) parentSelect.value = preselectParentId;
             },
 
-            createAttachment: (file) => ({
-                id: db.generateId(),
-                name: file.name,
-                size: (file.size / 1024).toFixed(1) + ' KB',
-                date: new Date().toISOString(),
-                type: file.name.split('.').pop().toLowerCase()
-            }),
+            // Keeps a copy of the file in this browser; syncing uploads it to GitHub.
+            createAttachment: async (file) => {
+                if (file.size > attachedFiles.MAX) {
+                    ui.showMessage('That file is over 25 MB, so it was not attached.');
+                    return null;
+                }
+                const attachment = {
+                    id: db.generateId(),
+                    name: file.name,
+                    size: (file.size / 1024).toFixed(1) + ' KB',
+                    date: new Date().toISOString(),
+                    type: file.name.split('.').pop().toLowerCase()
+                };
+                try {
+                    await attachedFiles.put(attachment.id, file);
+                    attachment.stored = true;
+                } catch (err) {
+                    ui.showMessage('This browser could not keep the file. Only its name was saved.');
+                }
+                return attachment;
+            },
 
-            handleFileLink: (event) => {
+            handleFileLink: async (event) => {
                 const file = event.target.files[0];
                 if (!file) return;
-                const attachment = ui.createAttachment(file);
+                const attachment = await ui.createAttachment(file);
+                if (!attachment) { event.target.value = ''; return; }
 
                 tempAttachments.push(attachment);
 
@@ -3793,10 +3863,11 @@ img { max-width: 100%; height: auto; }
                 document.getElementById('taskFile').value = '';
             },
 
-            handleCommentFileLink: (event) => {
+            handleCommentFileLink: async (event) => {
                 const file = event.target.files[0];
                 if (!file) return;
-                const attachment = ui.createAttachment(file);
+                const attachment = await ui.createAttachment(file);
+                if (!attachment) { event.target.value = ''; return; }
 
                 tempCommentAttachments.push(attachment);
                 ui.renderCommentAttachments(tempCommentAttachments);
@@ -3832,19 +3903,19 @@ img { max-width: 100%; height: auto; }
             renderAttachments: (attachments, taskId) => {
                 const list = document.getElementById('taskAttachmentsList');
                 if (!attachments || attachments.length === 0) {
-                    list.innerHTML = `<li class="text-xs opacity-60 italic">No linked files.</li>`;
+                    list.innerHTML = `<li class="text-xs opacity-60 italic">No files.</li>`;
                     return;
                 }
 
                 list.innerHTML = attachments.map(att => {
                     return `
-                    <li id="task-attachment-${att.id}" class="glass-chip flex items-center justify-between px-3 py-2 rounded-lg">
+                    <li id="task-attachment-${att.id}" data-att="${att.id}" class="glass-chip flex items-center justify-between px-3 py-2 rounded-lg">
                         <div class="flex items-center space-x-2 overflow-hidden flex-1 min-w-0">
                             <i class="ph ph-paperclip text-slate-500 dark:text-slate-400 text-xl shrink-0"></i>
                             <span class="truncate text-sm flex-1 min-w-0" title="${ui.escapeHtml(att.name)}">${ui.escapeHtml(att.name)}</span>
                             <div class="text-xs opacity-60 shrink-0">(${ui.escapeHtml(att.size)})</div>
                         </div>
-                        <button type="button" onclick="app.removeAttachment('${taskId || ''}', '${att.id}')" class="btn-danger btn-compact-icon ml-2 shrink-0" title="Remove Link">
+                        <button type="button" onclick="app.removeAttachment('${taskId || ''}', '${att.id}')" class="btn-danger btn-compact-icon ml-2 shrink-0" title="Remove File">
                             <i class="ph ph-x plus-turn"></i>
                         </button>
                     </li>
@@ -3861,12 +3932,12 @@ img { max-width: 100%; height: auto; }
 
                 list.innerHTML = attachments.map(att => {
                     return `
-                    <li class="glass-chip flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs">
+                    <li data-att="${att.id}" class="glass-chip flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs">
                         <div class="flex items-center space-x-1.5 overflow-hidden flex-1 min-w-0">
                             <i class="ph ph-paperclip text-slate-500 dark:text-slate-400 text-sm shrink-0"></i>
                             <span class="truncate flex-1 min-w-0" title="${ui.escapeHtml(att.name)}">${ui.escapeHtml(att.name)}</span>
                         </div>
-                        <button type="button" onclick="app.removeTempCommentAttachment('${att.id}')" class="btn-danger btn-compact-icon ml-2 shrink-0" title="Remove Link">
+                        <button type="button" onclick="app.removeTempCommentAttachment('${att.id}')" class="btn-danger btn-compact-icon ml-2 shrink-0" title="Remove File">
                             <i class="ph ph-x plus-turn"></i>
                         </button>
                     </li>
@@ -3945,7 +4016,7 @@ img { max-width: 100%; height: auto; }
                         if (hasFiles) {
                             comment.attachments.forEach(att => {
                                 attachmentsHtml += `
-                                    <div id="comment-attachment-${att.id}" class="glass-chip flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs min-w-0">
+                                    <div id="comment-attachment-${att.id}" data-att="${att.id}" class="glass-chip flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs min-w-0">
                                         <div class="flex items-center space-x-1.5 overflow-hidden flex-1 min-w-0">
                                             <i class="ph ph-paperclip text-slate-500 dark:text-slate-400 text-sm shrink-0"></i>
                                             <span class="truncate min-w-0" title="${ui.escapeHtml(att.name)}">${ui.escapeHtml(att.name)}</span>
@@ -4551,6 +4622,124 @@ img { max-width: 100%; height: auto; }
         };
         uiScale.set(readItem('saverio_ui_scale') || 100);
 
+        // Attached files: a copy in this browser (IndexedDB), and the original in the GitHub repository.
+        const attachedFiles = (() => {
+            let opening = null;
+            const open = () => (opening = opening || new Promise((resolve, reject) => {
+                const req = indexedDB.open('saverio_files', 1);
+                req.onupgradeneeded = () => req.result.createObjectStore('blobs');
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => { opening = null; reject(req.error); };
+            }));
+            const act = async (mode, job) => {
+                const database = await open();
+                return new Promise((resolve, reject) => {
+                    const tx = database.transaction('blobs', mode);
+                    const req = job(tx.objectStore('blobs'));
+                    tx.oncomplete = () => resolve(req.result);
+                    tx.onabort = tx.onerror = () => reject(tx.error);
+                });
+            };
+            const list = (board) => board.tasks.flatMap(t => [
+                ...(t.attachments || []), ...(t.comments || []).flatMap(c => c.attachments || [])]);
+            return {
+                MAX: 25 * 1024 * 1024,
+                list,
+                // Stored as bytes, which older Safari handles more reliably than File objects.
+                put: async (id, file) => {
+                    const bytes = await file.arrayBuffer();
+                    await act('readwrite', store => store.put(bytes, id));
+                },
+                get: async (id) => {
+                    try {
+                        const bytes = await act('readonly', store => store.get(id));
+                        return bytes ? new Blob([bytes]) : null;
+                    } catch (err) { return null; }
+                },
+                path: (att) => {
+                    const name = String(att.name).replace(/[^\p{L}\p{N}._ ()-]/gu, '_').replace(/^\.+/, '_').slice(-120) || 'file';
+                    return `files/${att.id}/${name}`;
+                }
+            };
+        })();
+
+        // Opens an attached file over the board, fetching it from GitHub if this device has no copy.
+        const filePreview = (() => {
+            // Only types that cannot run scripts get their real type; anything else is download only.
+            const TYPES = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
+                mp4: 'video/mp4', mov: 'video/quicktime', mp3: 'audio/mpeg', wav: 'audio/wav', txt: 'text/plain', md: 'text/plain', csv: 'text/plain', json: 'text/plain' };
+            let url = null;
+            const close = () => {
+                document.getElementById('filePreview').classList.add('hidden');
+                document.getElementById('filePreviewBody').replaceChildren();
+                if (url) URL.revokeObjectURL(url);
+                url = null;
+            };
+            const fetchRemote = async (att) => {
+                const repo = readItem('saverio_gh_repo');
+                if (!att.stored || !githubSync.connected()) return null;
+                const path = attachedFiles.path(att).split('/').map(encodeURIComponent).join('/');
+                const branch = await githubSync.branchOf(repo);
+                const res = await githubSync.request(`${repo}/contents/${path}?ref=${branch}`, {}, 'application/vnd.github.raw+json');
+                if (!res.ok) return null;
+                const file = await res.blob();
+                attachedFiles.put(att.id, file).catch(() => {});
+                return file;
+            };
+            const open = async (att) => {
+                const box = document.getElementById('filePreview');
+                const body = document.getElementById('filePreviewBody');
+                close();
+                document.getElementById('filePreviewName').textContent = att.name;
+                box.classList.remove('hidden');
+                body.textContent = 'Loading...';
+                let file = null;
+                try { file = await attachedFiles.get(att.id) || await fetchRemote(att); } catch (err) {}
+                const link = document.getElementById('filePreviewSave');
+                const tab = document.getElementById('filePreviewTab');
+                link.hidden = tab.hidden = !file;
+                if (!file) {
+                    body.textContent = att.stored
+                        ? 'This file is not on this device yet. Connect to GitHub and make sure the other device has synced.'
+                        : 'Only the name of this file was saved. Attach the file again to upload it.';
+                    return;
+                }
+                const type = TYPES[att.type] || 'application/octet-stream';
+                const blob = new Blob([file], { type });
+                url = URL.createObjectURL(blob);
+                link.href = tab.href = url;
+                link.download = att.name;
+                tab.hidden = !TYPES[att.type];
+                let view;
+                if (type === 'text/plain') {
+                    view = document.createElement('pre');
+                    view.textContent = await blob.slice(0, 200000).text();
+                } else if (TYPES[att.type]) {
+                    view = document.createElement(type.startsWith('image/') ? 'img' : type.startsWith('video/') ? 'video' : type.startsWith('audio/') ? 'audio' : 'iframe');
+                    view.src = url;
+                    view.controls = true;
+                    view.title = view.alt = att.name;
+                } else {
+                    view = document.createElement('p');
+                    view.textContent = 'No preview for this type. Use Download.';
+                }
+                body.replaceChildren(view);
+            };
+            document.addEventListener('click', (event) => {
+                const item = event.target.closest('[data-att]');
+                if (!item || event.target.closest('button')) return;
+                const att = [...attachedFiles.list(state), ...tempAttachments, ...tempCommentAttachments].find(a => a.id === item.dataset.att);
+                if (att) open(att);
+            });
+            // Escape closes only the preview, not the task behind it.
+            window.addEventListener('keydown', (event) => {
+                if (event.key !== 'Escape' || document.getElementById('filePreview').classList.contains('hidden')) return;
+                event.stopImmediatePropagation();
+                close();
+            }, true);
+            return { close };
+        })();
+
         // Keeps the board in a file in a private GitHub repository, so devices stay in step.
         // Automatic syncing never discards changes: if both sides changed, it stops and asks.
         const githubSync = (() => {
@@ -4563,6 +4752,14 @@ img { max-width: 100%; height: auto; }
             el('ghToken').value = readItem('saverio_gh_token') || '';
 
             const connected = () => Boolean(readItem('saverio_gh_repo') && readItem('saverio_gh_token'));
+            const LABELS = { local: 'Save', saved: 'Synced', pending: 'Unsaved', busy: 'Syncing', offline: 'Offline', conflict: 'Conflict', error: 'Error' };
+            const mark = (status) => {
+                el('unifiedSaveBtn').dataset.state = status;
+                el('syncStateText').textContent = LABELS[status];
+                el('unifiedSaveBtn').title = status === 'local'
+                    ? 'Save a backup file'
+                    : (el('ghStatus').textContent || 'Sync with GitHub');
+            };
             const say = (text, popup = false) => {
                 el('ghStatus').textContent = text;
                 if (popup) ui.showMessage(text);
@@ -4574,6 +4771,9 @@ img { max-width: 100%; height: auto; }
                 : value);
             const print = (board) => {
                 const copy = normalizeState(JSON.parse(JSON.stringify(board)));
+                // Files are stored per column, so only the order inside a column counts.
+                const position = new Map(copy.columns.map((c, i) => [c.id, i]));
+                copy.tasks.sort((a, b) => position.get(a.statusId) - position.get(b.statusId));
                 return JSON.stringify([copy.columns, copy.tasks], sorted);
             };
             const untouched = () => print(state) === print(DEFAULT_STATE);
@@ -4599,41 +4799,121 @@ img { max-width: 100%; height: auto; }
                 res.status === 409 || res.status === 422 ? 'GitHub changed while saving. It will be checked again.' :
                 'GitHub error ' + res.status + '.');
 
-            const remoteSha = async (repo) => {
-                const res = await request(`${repo}/contents/${FILE}`, {}, 'application/vnd.github.object+json');
-                if (res.status === 404) return null;
+            const api = async (path, method = 'GET', body) => {
+                const res = await request(path, body ? { method, body: JSON.stringify(body) } : { method });
                 if (!res.ok) throw fail(res);
-                return (await res.json()).sha;
+                return res.json();
             };
 
-            const download = async (repo) => {
-                const res = await request(`${repo}/contents/${FILE}`, {}, 'application/vnd.github.raw+json');
+            const readTree = async (repo, sha) => Object.fromEntries(
+                (await api(`${repo}/git/trees/${sha}?recursive=1`)).tree.filter(e => e.type === 'blob').map(e => [e.path, e.sha]));
+
+            // Changes only when the board does, not when other files in the repository are edited.
+            const versionOf = (files) => (files[FILE]
+                ? [FILE, ...Object.keys(files).filter(path => path.startsWith('columns/')).sort()].map(path => files[path]).join()
+                : null);
+
+            const branchOf = async (repo) => {
+                let branch = readItem('saverio_gh_branch:' + repo);
+                if (!branch) {
+                    branch = (await api(repo)).default_branch || 'main';
+                    storeItem('saverio_gh_branch:' + repo, branch);
+                }
+                return branch;
+            };
+
+            // The latest commit and its files. A brand new repository has none.
+            const readHead = async (repo) => {
+                const branch = await branchOf(repo);
+                const res = await request(`${repo}/git/ref/heads/${branch}`);
+                if (res.status === 404 || res.status === 409) return { branch, commit: null, files: {}, version: null };
                 if (!res.ok) throw fail(res);
-                const board = JSON.parse(await res.text());
+                const commit = (await res.json()).object.sha;
+                const tree = (await api(`${repo}/git/commits/${commit}`)).tree.sha;
+                const files = await readTree(repo, tree);
+                return { branch, commit, tree, files, version: versionOf(files) };
+            };
+
+            const readJson = async (repo, sha) => {
+                const res = await request(`${repo}/git/blobs/${sha}`, {}, 'application/vnd.github.raw+json');
+                if (!res.ok) throw fail(res);
+                return res.json();
+            };
+
+            // Reads the index and one file per column. Also reads the earlier single-file layout.
+            const download = async (repo, head) => {
+                const board = await readJson(repo, head.files[FILE]);
+                if (board && board.format === 2 && Array.isArray(board.columns)) {
+                    const parts = await Promise.all(board.columns.map(c => {
+                        const sha = head.files[`columns/${c.id}.json`];
+                        if (!sha) throw new Error('A column file is missing on GitHub.');
+                        return readJson(repo, sha);
+                    }));
+                    board.tasks = parts.flatMap(part => part.tasks);
+                    delete board.format;
+                }
                 if (!board || !Array.isArray(board.columns) || !Array.isArray(board.tasks)) throw new Error('The file on GitHub is not a board.');
                 return board;
             };
 
-            const toBase64 = (text) => new Promise((resolve, reject) => {
+            const toBase64 = (data) => new Promise((resolve, reject) => {
                 const reader = new FileReader();
-                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onload = () => resolve(reader.result.split(',')[1] || '');
                 reader.onerror = () => reject(reader.error);
-                reader.readAsDataURL(new Blob([text]));
+                reader.readAsDataURL(new Blob([data]));
             });
 
-            const upload = async (repo, sha, popup) => {
+            // Everything goes up as one commit, so GitHub never holds a half-saved board.
+            const upload = async (repo, head, popup) => {
                 syncAppearanceSettings();
                 // A missing start date would be re-invented on each reload and look like an edit.
                 state.tasks.forEach(t => { if (!t.startedAt) t.startedAt = new Date().toISOString(); });
                 persistState();
                 const sent = print(state);
-                const res = await request(`${repo}/contents/${FILE}`, {
-                    method: 'PUT',
-                    body: JSON.stringify({ message: 'Save board', content: await toBase64(JSON.stringify(state, null, 2)), ...(sha ? { sha } : {}) })
+                mark('busy');
+                const snapshot = JSON.parse(JSON.stringify(state));
+
+                if (!head.commit) {
+                    await api(`${repo}/contents/README.md`, 'PUT', { message: 'Start board storage', content: await toBase64('Board data for Saverio no Tasuku Shiito.\n') });
+                    head = await readHead(repo);
+                }
+
+                const entries = [];
+                const wanted = new Set([FILE]);
+                const put = (path, data) => {
+                    wanted.add(path);
+                    entries.push({ path, mode: '100644', type: 'blob', content: JSON.stringify(data, null, 2) });
+                };
+                put(FILE, { format: 2, settings: snapshot.settings, columns: snapshot.columns });
+                snapshot.columns.forEach(c => put(`columns/${c.id}.json`, { tasks: snapshot.tasks.filter(t => t.statusId === c.id) }));
+
+                const missing = [];
+                for (const att of attachedFiles.list(snapshot)) {
+                    if (!att.stored) continue;
+                    const path = attachedFiles.path(att);
+                    wanted.add(path);
+                    if (head.files[path]) continue;
+                    const blob = await attachedFiles.get(att.id);
+                    if (!blob) { missing.push(att.name); continue; }
+                    say(`Uploading ${att.name}...`);
+                    const { sha } = await api(`${repo}/git/blobs`, 'POST', { content: await toBase64(blob), encoding: 'base64' });
+                    entries.push({ path, mode: '100644', type: 'blob', sha });
+                }
+                // Removed columns and files leave the latest version but stay in the history.
+                Object.keys(head.files).forEach(path => {
+                    if (/^(columns|files)\//.test(path) && !wanted.has(path)) entries.push({ path, mode: '100644', type: 'blob', sha: null });
                 });
-                if (!res.ok) throw fail(res);
-                remember(repo, (await res.json()).content.sha, sent);
-                say('Synced at ' + new Date().toLocaleTimeString() + '.', popup);
+
+                const tree = (await api(`${repo}/git/trees`, 'POST', { base_tree: head.tree, tree: entries })).sha;
+                if (tree !== head.tree) {
+                    const commit = (await api(`${repo}/git/commits`, 'POST', { message: 'Save board', tree, parents: [head.commit] })).sha;
+                    // Refused by GitHub if another device saved first.
+                    await api(`${repo}/git/refs/heads/${head.branch}`, 'PATCH', { sha: commit });
+                }
+                remember(repo, versionOf(await readTree(repo, tree)), sent);
+                say(missing.length
+                    ? `Synced, but not found on this device: ${missing.join(', ')}. Attach again.`
+                    : 'Synced at ' + new Date().toLocaleTimeString() + '.', popup || missing.length > 0);
             };
 
             const replaceLocal = (repo, sha, board, popup) => {
@@ -4653,25 +4933,27 @@ img { max-width: 100%; height: auto; }
                 const popup = mode !== 'auto';
                 const repo = readItem('saverio_gh_repo');
                 if (!connected()) return;
-                const sha = await remoteSha(repo);
+                const head = await readHead(repo);
+                const sha = head.version;
                 const base = readBase(repo);
                 const localChanged = base ? print(state) !== base.print : !untouched();
-                const remoteChanged = sha !== (base ? base.sha : null);
+                // The second test recognises a board last synced in the earlier single-file layout.
+                const remoteChanged = sha !== (base ? base.sha : null) && !(base && base.sha === head.files[FILE]);
 
                 if (mode === 'load') {
                     if (!sha) return say('No saved board in that repository yet.', true);
-                    const board = await download(repo);
+                    const board = await download(repo, head);
                     if (localChanged && !confirm('Replace the board in this browser with the one from GitHub?')) return say('Nothing loaded.', true);
                     return replaceLocal(repo, sha, board, true);
                 }
                 if (mode === 'overwrite') {
                     if (sha && remoteChanged && !confirm('GitHub has changes this browser has not loaded. Overwrite them?')) return say('Nothing saved.', true);
-                    return upload(repo, sha, true);
+                    return upload(repo, head, true);
                 }
-                if (!sha) return upload(repo, sha, popup);
-                if (!remoteChanged) return localChanged ? upload(repo, sha, popup) : say('Up to date.', popup);
+                if (!sha) return upload(repo, head, popup);
+                if (!remoteChanged) return localChanged ? upload(repo, head, popup) : say('Up to date.', popup);
 
-                const board = await download(repo);
+                const board = await download(repo, head);
                 if (print(board) === print(state)) {
                     remember(repo, sha, print(state));
                     return say('Up to date.', popup);
@@ -4686,8 +4968,19 @@ img { max-width: 100%; height: auto; }
 
             // One operation at a time.
             const run = (job) => {
-                queue = queue.then(job).catch(err => say(
-                    err instanceof TypeError ? 'Offline. Changes are kept here and will sync later.' : err.message, true));
+                queue = queue.then(async () => {
+                    // Routine checks stay quiet, so the button does not flicker every minute.
+                    if (connected() && el('unifiedSaveBtn').dataset.state !== 'saved') mark('busy');
+                    await job();
+                    if (!connected()) return mark('local');
+                    const base = readBase(readItem('saverio_gh_repo'));
+                    mark(/^Not synced/.test(el('ghStatus').textContent) ? 'conflict'
+                        : base && base.print === print(state) ? 'saved' : 'pending');
+                }).catch(err => {
+                    const offline = err instanceof TypeError;
+                    say(offline ? 'Offline. Changes are kept here and will sync later.' : err.message, true);
+                    mark(offline ? 'offline' : 'error');
+                });
                 return queue;
             };
             const auto = () => connected() && run(() => sync('auto'));
@@ -4714,10 +5007,15 @@ img { max-width: 100%; height: auto; }
             setInterval(() => { if (document.visibilityState === 'visible') auto(); }, 60000);
             document.addEventListener('DOMContentLoaded', auto); // after app.init has read the board
 
+            mark(connected() ? 'pending' : 'local');
+
             return {
+                branchOf,
+                request,
                 connected,
                 connect,
                 changed: () => {
+                    if (connected() && el('unifiedSaveBtn').dataset.state === 'saved') mark('pending');
                     clearTimeout(timer);
                     timer = setTimeout(auto, 5000);
                 },
@@ -4728,6 +5026,7 @@ img { max-width: 100%; height: auto; }
                     el('ghToken').value = '';
                     try { localStorage.removeItem('saverio_gh_token'); } catch (err) {}
                     say('Disconnected. The token was removed from this browser.', true);
+                    mark('local');
                 }
             };
         })();
