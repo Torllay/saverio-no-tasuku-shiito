@@ -1634,7 +1634,7 @@ img { max-width: 100%; height: auto; }
 
         <!-- Save, theme, settings, add task -->
         <div class="flex items-center space-x-2 shrink-0">
-            <button type="button" id="unifiedSaveBtn" onclick="fileSystem.save(true)" class="btn-unified-save" title="Save / Download Backup File">
+            <button type="button" id="unifiedSaveBtn" onclick="githubSync.saveButton()" class="btn-unified-save" title="Save (syncs with GitHub when connected)">
                 <i class="ph ph-floppy-disk text-base save-nudge"></i>
                 <span class="flex flex-col justify-center gap-0.5 pl-2 border-l border-slate-400/35 dark:border-slate-500/45 leading-none text-left">
                     <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-85">
@@ -1892,6 +1892,19 @@ img { max-width: 100%; height: auto; }
                         </div>
                     </div>
 
+                    <!-- Size (all designs, kept per device) -->
+                    <div class="modal-subpanel p-4 rounded-xl border border-slate-400/20 dark:border-slate-700/50 space-y-2">
+                        <div class="flex items-center justify-between gap-4">
+                            <h3 class="text-sm font-semibold">Size</h3>
+                            <div class="flex items-center gap-2 text-xs">
+                                <span id="uiScaleValue" class="font-semibold">100%</span>
+                                <button type="button" onclick="uiScale.set(100)" class="btn-compact">Reset</button>
+                            </div>
+                        </div>
+                        <p class="text-xs opacity-70">Scales the top bar, columns, cards and their text. Saved on this device only.</p>
+                        <input id="uiScaleSlider" type="range" min="60" max="130" step="5" value="100" class="w-full cursor-pointer" aria-label="Size" oninput="uiScale.set(this.value)">
+                    </div>
+
                     <!-- Tone and transparency -->
                     <div id="glassStyleWrapper" class="modal-subpanel p-4 rounded-xl border border-slate-400/20 dark:border-slate-700/50 space-y-4">
                         <div class="flex items-center justify-between gap-4">
@@ -1977,6 +1990,20 @@ img { max-width: 100%; height: auto; }
                 <!-- Cache and backup -->
                 <div id="settingsTab-sync" class="space-y-4 hidden">
                     <div class="modal-subpanel p-4 rounded-xl border border-slate-400/20 dark:border-slate-700/50 space-y-2">
+                        <div class="font-semibold text-sm">GitHub Sync</div>
+                        <p class="text-xs opacity-70 leading-relaxed">Once connected, your board syncs by itself with a private repository of yours, and the top Save button syncs right away. Use a fine-grained token limited to that one repository, with Contents set to Read and write. The token stays in this browser and is never written into the board file.</p>
+                        <input id="ghRepo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Repository, e.g. Torllay/tasuku-data" aria-label="Repository" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+                        <input id="ghToken" type="password" autocomplete="off" placeholder="Access token" aria-label="Access token" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent text-sm">
+                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                            <button type="button" onclick="githubSync.connect()" class="btn-primary btn-compact">Connect &amp; sync</button>
+                            <button type="button" onclick="githubSync.load()" class="btn-compact">Load from GitHub</button>
+                            <button type="button" onclick="githubSync.save()" class="btn-compact">Overwrite GitHub</button>
+                            <button type="button" onclick="githubSync.forget()" class="btn-compact">Disconnect</button>
+                        </div>
+                        <p id="ghStatus" role="status" class="text-xs font-medium"></p>
+                    </div>
+
+                    <div class="modal-subpanel p-4 rounded-xl border border-slate-400/20 dark:border-slate-700/50 space-y-2">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2 font-semibold text-sm">
                                 <i class="ph ph-hard-drives text-base text-brand-500"></i>
@@ -2009,11 +2036,11 @@ img { max-width: 100%; height: auto; }
                         <div class="flex items-center gap-2.5 pt-2">
                             <button type="button" onclick="fileSystem.save(true)" class="btn-primary btn-compact">
                                 <i class="ph ph-floppy-disk save-nudge"></i>
-                                <span>Save Now</span>
+                                <span>Save JSON File</span>
                             </button>
                             <button type="button" onclick="fileSystem.load()" class="btn-compact">
                                 <i class="ph ph-folder-open pulse-hover"></i>
-                                <span>Load from File</span>
+                                <span>Load JSON File</span>
                             </button>
                         </div>
                     </div>
@@ -2343,6 +2370,7 @@ img { max-width: 100%; height: auto; }
                 state.settings.fileSaveTime = fileSaveTime;
 
                 persistState();
+                if (typeof githubSync !== 'undefined') githubSync.changed();
                 storeItem('saverio_cache_save_time', String(cacheSaveTime));
                 if (fileSaveTime) {
                     storeItem('saverio_file_save_time', String(fileSaveTime));
@@ -2927,7 +2955,7 @@ img { max-width: 100%; height: auto; }
                     const currentEl = document.querySelector(`.board-column[data-col-id="${colId}"]`);
                     if (currentEl) {
                         dragContext.collapsingColId = colId;
-                        dragContext.collapsingPrevWidth = currentEl.getBoundingClientRect().width;
+                        dragContext.collapsingPrevWidth = currentEl.getBoundingClientRect().width / uiScale.value;
                     }
                     col.collapsed = !col.collapsed;
                     db.save();
@@ -4028,7 +4056,7 @@ img { max-width: 100%; height: auto; }
                 const deltaY = firstTop - lastTop;
                 if (deltaY !== 0) {
                     card.style.transition = 'none';
-                    card.style.transform = `translateY(${deltaY}px)`;
+                    card.style.transform = `translateY(${deltaY / uiScale.value}px)`;
                     requestAnimationFrame(() => {
                         card.style.transition = 'transform 280ms cubic-bezier(0.22, 1.15, 0.36, 1)';
                         card.style.transform = '';
@@ -4069,7 +4097,7 @@ img { max-width: 100%; height: auto; }
                 const deltaX = firstLeft - lastLeft;
                 if (deltaX !== 0) {
                     col.style.transition = 'none';
-                    col.style.transform = `translateX(${deltaX}px)`;
+                    col.style.transform = `translateX(${deltaX / uiScale.value}px)`;
                     requestAnimationFrame(() => {
                         col.style.transition = 'transform 300ms cubic-bezier(0.22, 1.15, 0.36, 1)';
                         col.style.transform = '';
@@ -4506,6 +4534,208 @@ img { max-width: 100%; height: auto; }
                 else ui.closeModals();
             });
         });
+    </script>
+    <script>
+        // Size of the top bar and board. Per device, so it is not part of the board file.
+        const uiScale = {
+            value: 1,
+            set(percent) {
+                const n = Math.min(130, Math.max(60, Number(percent) || 100));
+                uiScale.value = n / 100;
+                document.querySelector('body > header').style.zoom = uiScale.value;
+                document.getElementById('board').style.zoom = uiScale.value;
+                document.getElementById('uiScaleSlider').value = n;
+                document.getElementById('uiScaleValue').textContent = n + '%';
+                storeItem('saverio_ui_scale', String(n));
+            }
+        };
+        uiScale.set(readItem('saverio_ui_scale') || 100);
+
+        // Keeps the board in a file in a private GitHub repository, so devices stay in step.
+        // Automatic syncing never discards changes: if both sides changed, it stops and asks.
+        const githubSync = (() => {
+            const FILE = 'tasuku-board.json';
+            const el = (id) => document.getElementById(id);
+            let queue = Promise.resolve();
+            let timer = null;
+
+            el('ghRepo').value = readItem('saverio_gh_repo') || '';
+            el('ghToken').value = readItem('saverio_gh_token') || '';
+
+            const connected = () => Boolean(readItem('saverio_gh_repo') && readItem('saverio_gh_token'));
+            const say = (text, popup = false) => {
+                el('ghStatus').textContent = text;
+                if (popup) ui.showMessage(text);
+            };
+
+            // Only columns and tasks count as a change. Each device keeps its own appearance.
+            const sorted = (key, value) => (value && typeof value === 'object' && !Array.isArray(value)
+                ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)))
+                : value);
+            const print = (board) => {
+                const copy = normalizeState(JSON.parse(JSON.stringify(board)));
+                return JSON.stringify([copy.columns, copy.tasks], sorted);
+            };
+            const untouched = () => print(state) === print(DEFAULT_STATE);
+
+            // What this browser and GitHub last agreed on.
+            const baseKey = (repo) => 'saverio_gh_base:' + repo;
+            const readBase = (repo) => {
+                try { return JSON.parse(readItem(baseKey(repo))) || null; } catch (err) { return null; }
+            };
+            const remember = (repo, sha, text) => storeItem(baseKey(repo), JSON.stringify({ sha, print: text }));
+
+            const request = (path, options = {}, accept = 'application/vnd.github+json') =>
+                fetch('https://api.github.com/repos/' + path, {
+                    ...options,
+                    cache: 'no-store',
+                    headers: { Accept: accept, Authorization: 'Bearer ' + (readItem('saverio_gh_token') || '') }
+                });
+
+            const fail = (res) => new Error(
+                res.status === 401 ? 'GitHub rejected the token. It may be wrong or expired.' :
+                res.status === 403 ? 'GitHub refused. Check that the token has Contents: Read and write.' :
+                res.status === 404 ? 'Repository not found, or the token has no access to it.' :
+                res.status === 409 || res.status === 422 ? 'GitHub changed while saving. It will be checked again.' :
+                'GitHub error ' + res.status + '.');
+
+            const remoteSha = async (repo) => {
+                const res = await request(`${repo}/contents/${FILE}`, {}, 'application/vnd.github.object+json');
+                if (res.status === 404) return null;
+                if (!res.ok) throw fail(res);
+                return (await res.json()).sha;
+            };
+
+            const download = async (repo) => {
+                const res = await request(`${repo}/contents/${FILE}`, {}, 'application/vnd.github.raw+json');
+                if (!res.ok) throw fail(res);
+                const board = JSON.parse(await res.text());
+                if (!board || !Array.isArray(board.columns) || !Array.isArray(board.tasks)) throw new Error('The file on GitHub is not a board.');
+                return board;
+            };
+
+            const toBase64 = (text) => new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(new Blob([text]));
+            });
+
+            const upload = async (repo, sha, popup) => {
+                syncAppearanceSettings();
+                // A missing start date would be re-invented on each reload and look like an edit.
+                state.tasks.forEach(t => { if (!t.startedAt) t.startedAt = new Date().toISOString(); });
+                persistState();
+                const sent = print(state);
+                const res = await request(`${repo}/contents/${FILE}`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ message: 'Save board', content: await toBase64(JSON.stringify(state, null, 2)), ...(sha ? { sha } : {}) })
+                });
+                if (!res.ok) throw fail(res);
+                remember(repo, (await res.json()).content.sha, sent);
+                say('Synced at ' + new Date().toLocaleTimeString() + '.', popup);
+            };
+
+            const replaceLocal = (repo, sha, board, popup) => {
+                storeItem('saverio_before_sync_backup', JSON.stringify(state));
+                fileSystem.applyLoadedData(JSON.stringify({ ...board, settings: { ...board.settings, ...state.settings } }));
+                remember(repo, sha, print(state));
+                say('Loaded from GitHub at ' + new Date().toLocaleTimeString() + '.', popup);
+            };
+
+            // Don't swap the board while a window is open or something is being dragged.
+            const busyEditing = () => !el('taskModal').classList.contains('hidden') ||
+                !el('settingsModal').classList.contains('hidden') ||
+                Boolean(document.querySelector('.task-dragging, .column-dragging'));
+
+            // mode: 'auto', 'button' (top save button), 'overwrite' or 'load' (Settings).
+            const sync = async (mode) => {
+                const popup = mode !== 'auto';
+                const repo = readItem('saverio_gh_repo');
+                if (!connected()) return;
+                const sha = await remoteSha(repo);
+                const base = readBase(repo);
+                const localChanged = base ? print(state) !== base.print : !untouched();
+                const remoteChanged = sha !== (base ? base.sha : null);
+
+                if (mode === 'load') {
+                    if (!sha) return say('No saved board in that repository yet.', true);
+                    const board = await download(repo);
+                    if (localChanged && !confirm('Replace the board in this browser with the one from GitHub?')) return say('Nothing loaded.', true);
+                    return replaceLocal(repo, sha, board, true);
+                }
+                if (mode === 'overwrite') {
+                    if (sha && remoteChanged && !confirm('GitHub has changes this browser has not loaded. Overwrite them?')) return say('Nothing saved.', true);
+                    return upload(repo, sha, true);
+                }
+                if (!sha) return upload(repo, sha, popup);
+                if (!remoteChanged) return localChanged ? upload(repo, sha, popup) : say('Up to date.', popup);
+
+                const board = await download(repo);
+                if (print(board) === print(state)) {
+                    remember(repo, sha, print(state));
+                    return say('Up to date.', popup);
+                }
+                // Checked again after the download, in case something was edited meanwhile.
+                if (base ? print(state) === base.print : untouched()) {
+                    if (mode === 'auto' && busyEditing()) return say('Newer board on GitHub. It will load when this window is closed.');
+                    return replaceLocal(repo, sha, board, popup);
+                }
+                say('Not synced: this device and GitHub both changed. In Settings, choose Load from GitHub or Overwrite GitHub.', true);
+            };
+
+            // One operation at a time.
+            const run = (job) => {
+                queue = queue.then(job).catch(err => say(
+                    err instanceof TypeError ? 'Offline. Changes are kept here and will sync later.' : err.message, true));
+                return queue;
+            };
+            const auto = () => connected() && run(() => sync('auto'));
+
+            const connect = () => run(async () => {
+                const repo = el('ghRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/(\.git)?\/?$/, '');
+                const token = el('ghToken').value.trim();
+                if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) throw new Error('Enter the repository (name/repo) and the token.');
+                const previous = readItem('saverio_gh_token');
+                storeItem('saverio_gh_token', token);
+                const info = await request(repo);
+                const problem = !info.ok ? fail(info) : !(await info.json()).private ? new Error('That repository is public. Use a private one.') : null;
+                if (problem) {
+                    storeItem('saverio_gh_token', previous || '');
+                    throw problem;
+                }
+                storeItem('saverio_gh_repo', repo);
+                await sync('button');
+            });
+
+            // Sync a few seconds after the last change, when returning to the app, and once a minute.
+            window.addEventListener('online', auto);
+            document.addEventListener('visibilitychange', auto);
+            setInterval(() => { if (document.visibilityState === 'visible') auto(); }, 60000);
+            document.addEventListener('DOMContentLoaded', auto); // after app.init has read the board
+
+            return {
+                connected,
+                connect,
+                changed: () => {
+                    clearTimeout(timer);
+                    timer = setTimeout(auto, 5000);
+                },
+                saveButton: () => (connected() ? run(() => sync('button')) : fileSystem.save(true)),
+                save: () => run(() => sync('overwrite')),
+                load: () => run(() => sync('load')),
+                forget: () => {
+                    el('ghToken').value = '';
+                    try { localStorage.removeItem('saverio_gh_token'); } catch (err) {}
+                    say('Disconnected. The token was removed from this browser.', true);
+                }
+            };
+        })();
+
+        // Offline reload for the online copy. Does nothing when opened as a local file.
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+            navigator.serviceWorker.register('sw.js').catch(err => console.warn('Offline support unavailable:', err));
+        }
     </script>
 </body>
 </html>
